@@ -1,0 +1,94 @@
+.section {
+  padding-block: var(--section-y);
+  background: var(--bg-alt);
+  border-top: 1px solid var(--line);
+}
+
+.head {
+  text-align: center;
+}
+
+.title {
+  margin-top: 18px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: clamp(36px, 3.8vw, 54px);
+}
+
+.card {
+  min-height: 168px;
+  padding: 27px;
+  border: 1px solid var(--line-card);
+  border-radius: 20px;
+  background: var(--white);
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 36px;
+}
+
+.number {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--brand-tint);
+  color: var(--brand);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.card h3 {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.card p {
+  max-width: 320px;
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 15px;
+  text-wrap: pretty;
+}
+
+@media (min-width: 1001px) {
+  /* A two-line title must not push its description below its neighbours'. */
+  .cardHead {
+    height: 36px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card {
+    min-height: 0;
+    padding: 22px;
+  }
+
+  .card p {
+    margin-top: 14px;
+  }
+}

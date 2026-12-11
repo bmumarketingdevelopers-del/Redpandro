@@ -1,0 +1,68 @@
+.section {
+  padding-bottom: clamp(56px, 6.7vw, 96px);
+}
+
+.panel {
+  padding: 81px clamp(20px, 4vw, 64px) 88px;
+  border-radius: 36px;
+  background: var(--brand);
+  color: var(--cream);
+  text-align: center;
+}
+
+.title {
+  font-size: clamp(20px, 6.6vw, 76px);
+  font-weight: 700;
+  line-height: 1.02;
+}
+
+.title em {
+  color: #ffe1cc;
+  font-size: 1.09em;
+}
+
+.terms {
+  margin-top: 21px;
+  color: #ffe7d6;
+  font-size: clamp(16px, 1.4vw, 19px);
+  text-wrap: balance;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.primary,
+.secondary {
+  height: 58px;
+  padding-inline: 38px;
+  font-size: 17px;
+}
+
+.secondary {
+  border-color: var(--cream);
+}
+
+.secondary:hover {
+  background: var(--cream);
+  color: var(--brand);
+}
+
+.buttons :global(.btn):focus-visible {
+  outline-color: var(--cream);
+}
+
+@media (max-width: 640px) {
+  .panel {
+    padding-block: 56px;
+    border-radius: 28px;
+  }
+
+  .buttons :global(.btn) {
+    flex: 1 1 220px;
+  }
+}

@@ -1,0 +1,31 @@
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 8px var(--gutter);
+  background: var(--brand);
+  color: var(--cream);
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.link {
+  white-space: nowrap;
+}
+
+.link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.link:focus-visible {
+  outline-color: var(--cream);
+}
+
+.arrow {
+  display: inline-block;
+  vertical-align: -0.04em;
+}

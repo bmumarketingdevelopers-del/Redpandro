@@ -1,0 +1,119 @@
+.wrap {
+  margin-top: clamp(48px, 5.4vw, 77px);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-top: 34px;
+  border-top: 1px solid var(--line);
+}
+
+.head h3 {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.head a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--brand);
+  font-size: 15px;
+}
+
+.head a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.marquee {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent);
+}
+
+.row {
+  display: flex;
+  width: max-content;
+  animation: slide 120s linear infinite;
+}
+
+.reverse {
+  animation-direction: reverse;
+}
+
+.marquee:hover .row {
+  animation-play-state: paused;
+}
+
+.row ul {
+  display: flex;
+  gap: 12px;
+  padding-right: 12px;
+}
+
+.row li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 52px;
+  padding-inline: 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg-alt);
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.row li::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--brand);
+}
+
+.row li:nth-child(even)::before {
+  background: var(--green);
+}
+
+@keyframes slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* No motion: show one wrapped, centred list instead of a clipped strip. */
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    padding-inline: var(--gutter);
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .row {
+    width: auto;
+    animation: none;
+  }
+
+  .row ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    padding-right: 0;
+  }
+
+  .reverse,
+  .row ul + ul {
+    display: none;
+  }
+}
